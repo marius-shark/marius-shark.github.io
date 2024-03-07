@@ -25,7 +25,7 @@
       <img src={pandaEmoji} class="logo panda" alt="Panda Emoji" />
     </a>
   </div>
-  <h1>Climbing + Coding + Pandas</h1>
+  <h1>Climbing + Coding + Pandas!</h1>
 
   <div class="card">
     <Wiggler />
