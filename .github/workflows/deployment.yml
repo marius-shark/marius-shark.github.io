@@ -22,6 +22,8 @@ jobs:
           mkdir -p dist
           cp index.html dist/index.html
           cp -R klima-viz dist/klima-viz
+          sed -i.bak "s/?v=2/?v=${GITHUB_SHA}/g" dist/index.html dist/klima-viz/index.html
+          rm -f dist/index.html.bak dist/klima-viz/index.html.bak
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

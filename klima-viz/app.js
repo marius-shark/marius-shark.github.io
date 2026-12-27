@@ -169,7 +169,12 @@ function buildParameterUI() {
   const filterParameters = () => {
     const query = search.value.trim().toLowerCase();
     for (const label of box.querySelectorAll('label')) {
-      label.style.display = label.textContent.toLowerCase().includes(query) ? '' : 'none';
+      const matches = label.textContent.toLowerCase().includes(query);
+      if (matches) {
+        label.style.removeProperty('display');
+      } else {
+        label.style.setProperty('display', 'none', 'important');
+      }
     }
   };
   search.addEventListener('input', filterParameters);
