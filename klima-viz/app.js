@@ -161,6 +161,16 @@ function buildParameterUI() {
     state.selectedParams = [...box.querySelectorAll('input:checked')].map(cb => cb.value);
   });
   state.selectedParams = [...box.querySelectorAll('input:checked')].map(cb => cb.value);
+
+  const search = $('#parameter-search');
+  const filterParameters = () => {
+    const query = search.value.trim().toLowerCase();
+    for (const label of box.querySelectorAll('label')) {
+      label.style.display = label.textContent.toLowerCase().includes(query) ? '' : 'none';
+    }
+  };
+  search.addEventListener('input', filterParameters);
+  filterParameters();
 }
 
 function initMap() {

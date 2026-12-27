@@ -65,7 +65,7 @@ section.panel:last-of-type { grid-area: table; }
   margin-bottom: 0.35rem;
 }
 
-input[type="text"], input:not([type]), select, input[type="date"] {
+input[type="text"], input[type="search"], input:not([type]), select, input[type="date"] {
   width: 100%;
   background: var(--bg);
   color: var(--text);
@@ -74,6 +74,8 @@ input[type="text"], input:not([type]), select, input[type="date"] {
   padding: 0.45rem 0.6rem;
   font-size: 0.9rem;
 }
+
+#parameter-search { margin-bottom: 0.5rem; }
 
 .parameter-list {
   max-height: 220px;
