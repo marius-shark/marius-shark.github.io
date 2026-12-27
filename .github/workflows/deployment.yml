@@ -13,31 +13,14 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: blog
     steps:
       - name: Checkout repo
         uses: actions/checkout@v3
 
-      - name: Setup Node
-        uses: actions/setup-node@v3
-
-      - name: Install dependencies
-        uses: bahmutov/npm-install@v1
-        with:
-          working-directory: blog
-
-      - name: Build project
-        run: npm run build
-
-      - name: Include klima-viz app in artifact
-        run: cp -r ../klima-viz dist/klima-viz
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: blog/dist
+          path: klima-viz
 
   deploy:
     name: Deploy
