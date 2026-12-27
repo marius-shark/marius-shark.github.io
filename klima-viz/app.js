@@ -12,6 +12,12 @@ const state = {
 };
 
 const PALETTE = ['#38bdf8', '#f472b6', '#facc15', '#4ade80', '#fb923c', '#a78bfa', '#f87171', '#2dd4bf'];
+const CHART_THEME = {
+  text: '#e2e8f0',
+  muted: '#94a3b8',
+  grid: '#64748b',
+  background: '#0f172a',
+};
 
 function $(sel) { return document.querySelector(sel); }
 
@@ -278,9 +284,11 @@ function renderCharts(paramCodes) {
           label: code,
           data: state.rows.map(r => r.values[code] ?? null),
           borderColor: PALETTE[i % PALETTE.length],
-          backgroundColor: PALETTE[i % PALETTE.length] + '66',
-          borderWidth: 1.5,
-          pointRadius: labels.length > 120 ? 0 : 2,
+          backgroundColor: PALETTE[i % PALETTE.length] + 'CC',
+          borderWidth: 2,
+          pointRadius: labels.length > 120 ? 0 : 3,
+          pointBackgroundColor: PALETTE[i % PALETTE.length],
+          pointBorderColor: CHART_THEME.background,
           spanGaps: false,
         }],
       },
@@ -289,10 +297,32 @@ function renderCharts(paramCodes) {
         maintainAspectRatio: true,
         interaction: { mode: 'index', intersect: false },
         scales: {
-          x: { ticks: { maxTicksLimit: 12, autoSkip: true } },
-          y: { title: { display: !!(p && p.unit), text: p ? p.unit : '' } },
+          x: {
+            ticks: { maxTicksLimit: 12, autoSkip: true, color: CHART_THEME.text },
+            grid: { color: CHART_THEME.grid },
+            border: { color: CHART_THEME.muted },
+          },
+          y: {
+            ticks: { color: CHART_THEME.text },
+            grid: { color: CHART_THEME.grid },
+            border: { color: CHART_THEME.muted },
+            title: {
+              display: !!(p && p.unit),
+              text: p ? p.unit : '',
+              color: CHART_THEME.text,
+            },
+          },
         },
-        plugins: { legend: { display: false } },
+        plugins: {
+          legend: { display: false, labels: { color: CHART_THEME.text } },
+          tooltip: {
+            backgroundColor: CHART_THEME.background,
+            titleColor: CHART_THEME.text,
+            bodyColor: CHART_THEME.text,
+            borderColor: CHART_THEME.muted,
+            borderWidth: 1,
+          },
+        },
       },
     });
     state.charts.push(chart);
