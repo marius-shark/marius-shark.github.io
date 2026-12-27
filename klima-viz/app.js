@@ -142,17 +142,20 @@ function buildParameterUI() {
   }).filter(Boolean));
   for (const p of state.parameters) {
     const label = document.createElement('label');
+    label.className = 'd-flex align-items-start gap-2 py-1';
     const cb = document.createElement('input');
+    cb.className = 'form-check-input float-none ms-0 mt-1 flex-shrink-0';
     cb.type = 'checkbox';
     cb.value = p.code;
     cb.checked = defaultCodes.has(p.code);
     const code = document.createElement('span');
-    code.className = 'code';
+    code.className = 'code font-monospace';
     code.textContent = p.code;
     const desc = document.createElement('span');
+    desc.className = 'small';
     desc.textContent = p.short;
     const unit = document.createElement('span');
-    unit.className = 'unit';
+    unit.className = 'unit text-secondary small';
     unit.textContent = p.unit;
     label.append(cb, code, desc, unit);
     box.appendChild(label);
@@ -246,12 +249,14 @@ function renderStats(paramCodes) {
     const p = state.parameters.find(x => x.code === code);
     const vals = state.rows.map(r => r.values[code]).filter(v => v !== null && v !== undefined);
     const card = document.createElement('div');
-    card.className = 'stat-card';
+    card.className = 'card stat-card h-100';
     const mean = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
     card.innerHTML =
-      `<div class="name">${p ? p.short : code} (${code})${p && p.unit ? ' · ' + p.unit : ''}</div>` +
-      `<div class="value">${vals.length ? fmt(mean) : '—'}</div>` +
-      `<div class="detail">min ${vals.length ? fmt(Math.min(...vals)) : '—'} · max ${vals.length ? fmt(Math.max(...vals)) : '—'} · n=${vals.length}</div>`;
+      `<div class="card-body">` +
+        `<div class="name text-secondary small">${p ? p.short : code} (${code})${p && p.unit ? ' · ' + p.unit : ''}</div>` +
+        `<div class="value h4 mb-1">${vals.length ? fmt(mean) : '—'}</div>` +
+        `<div class="detail text-secondary small">min ${vals.length ? fmt(Math.min(...vals)) : '—'} · max ${vals.length ? fmt(Math.max(...vals)) : '—'} · n=${vals.length}</div>` +
+      `</div>`;
     box.appendChild(card);
   }
 }
@@ -266,11 +271,15 @@ function renderCharts(paramCodes) {
     const p = state.parameters.find(x => x.code === code);
     const isPrecip = /niederschlag/i.test(p ? p.short : '') || (p && p.unit === 'mm');
     const card = document.createElement('div');
-    card.className = 'chart-card';
+    card.className = 'card chart-card h-100';
+    const body = document.createElement('div');
+    body.className = 'card-body';
     const h = document.createElement('h3');
+    h.className = 'h6 card-title';
     h.textContent = `${p ? p.short : code} — ${code}${p && p.unit ? ' (' + p.unit + ')' : ''}`;
     const canvas = document.createElement('canvas');
-    card.append(h, canvas);
+    body.append(h, canvas);
+    card.appendChild(body);
     host.appendChild(card);
     const chart = new Chart(canvas.getContext('2d'), {
       type: isPrecip ? 'bar' : 'line',
