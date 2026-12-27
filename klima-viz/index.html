@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austria Climate Explorer — GeoSphere klima-v2-1d</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Austria Climate Explorer</h1>
+  <p class="subtitle">
+    Daily station data from
+    <a href="https://data.hub.geosphere.at/dataset/klima-v2-1d">GeoSphere Austria Data Hub — klima-v2-1d</a>
+    (CC BY 4.0). Data are fetched live from the public API in your browser.
+  </p>
+</header>
+
+<main>
+  <section class="controls panel">
+    <div class="control-group">
+      <label for="station-search">Station</label>
+      <input id="station-search" list="station-list" placeholder="Type to search a station…" autocomplete="off">
+      <datalist id="station-list"></datalist>
+      <div id="station-info" class="muted"></div>
+    </div>
+    <div class="control-group">
+      <label>Parameters</label>
+      <div id="parameter-list" class="parameter-list"></div>
+    </div>
+    <div class="control-group">
+      <label>Period</label>
+      <div class="preset-row">
+        <button data-days="7">7 days</button>
+        <button data-days="30" class="active">30 days</button>
+        <button data-days="90">90 days</button>
+        <button data-days="365">1 year</button>
+        <button data-days="1825">5 years</button>
+      </div>
+      <div class="date-row">
+        <input type="date" id="start-date">
+        <span>to</span>
+        <input type="date" id="end-date">
+      </div>
+    </div>
+    <div class="control-group">
+      <button id="load-btn" class="primary">Load data</button>
+      <a id="csv-link" class="hidden" download="klima-v2-1d.csv">Download CSV</a>
+    </div>
+  </section>
+
+  <section class="map-panel panel">
+    <div id="map"></div>
+  </section>
+
+  <section id="status" class="muted"></section>
+
+  <section id="stats" class="stats"></section>
+
+  <section id="charts"></section>
+
+  <section class="panel">
+    <h2>Data table</h2>
+    <div class="table-wrap">
+      <table id="data-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Source: <a href="https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d">dataset.api.hub.geosphere.at</a>
+    · Dataset <a href="https://data.hub.geosphere.at/dataset/klima-v2-1d">klima-v2-1d</a>
+    · License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> GeoSphere Austria
+  </p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
