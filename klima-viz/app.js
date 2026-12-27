@@ -96,8 +96,8 @@ function buildStationUI() {
     opt.dataset.id = s.id;
     dl.appendChild(opt);
   }
-  const wien = state.stations.find(s => /Wien Hohe Warte/i.test(s.name)) || state.stations[0];
-  selectStation(wien.id);
+  const defaultStation = state.stations.find(s => /^Kolm-Saigurn$/i.test(s.name)) || state.stations[0];
+  if (defaultStation) selectStation(defaultStation.id);
 }
 
 function selectStation(id) {
@@ -116,28 +116,12 @@ function buildParameterUI() {
   const box = $('#parameter-list');
   box.innerHTML = '';
   const byCode = new Map(state.parameters.map(p => [p.code.toLowerCase(), p]));
-  const wanted = [
-    ['tl', /lufttemperatur.*(tagesmittel|mittelwert)/i],
-    ['tlmin', /lufttemperatur.*tagesminimum/i],
-    ['tlmax', /lufttemperatur.*tagesmaximum/i],
+  const defaultParameters = [
     ['rr', /niederschlag.*24h/i],
-    ['ff', /windgeschwindigkeit.*mittel/i],
-    ['ffx', /spitzenböe/i],
-    ['p_mittel', /luftdruck.*mittel/i],
-    ['rf_mittel', /relative feuchte.*mittel/i],
-    ['cglo_j', /globalstrahlung/i],
-    ['sd', /sonnenschein/i],
-    ['hs', /schneehöhe/i],
-    ['hns', /neuschnee/i],
+    ['tl', /lufttemperatur.*(tagesmittel|mittelwert)/i],
   ];
-  const defaults = [];
-  for (const [code, re] of wanted) {
-    let p = byCode.get(code);
-    if (!p) p = state.parameters.find(x => re.test(x.short));
-    if (p && !defaults.some(d => d.code === p.code)) defaults.push(p);
-  }
-  const defaultCodes = new Set(['tl', 'tlmin', 'tlmax', 'rr'].map(c => {
-    const p = defaults.find(d => d.code.toLowerCase() === c);
+  const defaultCodes = new Set(defaultParameters.map(([code, re]) => {
+    const p = byCode.get(code) || state.parameters.find(x => re.test(x.short));
     return p ? p.code : null;
   }).filter(Boolean));
   for (const p of state.parameters) {
