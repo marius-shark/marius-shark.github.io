@@ -31,6 +31,9 @@ jobs:
       - name: Build project
         run: npm run build
 
+      - name: Include klima-viz app in artifact
+        run: cp -r klima-viz blog/dist/klima-viz
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
