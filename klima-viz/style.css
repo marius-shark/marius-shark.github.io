@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #0f172a;
   --panel: #1e293b;
   --panel-border: #334155;
@@ -102,7 +103,16 @@ input[type="text"], input[type="search"], input:not([type]), select, input[type=
 
 .preset-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
 .date-row { display: flex; align-items: center; gap: 0.5rem; }
-.date-row span { color: var(--muted); font-size: 0.85rem; }
+.date-row input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+.date-row span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
 
 button, .primary {
   background: var(--panel-border);
@@ -167,4 +177,10 @@ footer { padding: 0 2rem 2rem; color: var(--muted); font-size: 0.8rem; }
   main { grid-template-columns: 1fr; grid-template-areas: "controls" "map" "status" "stats" "charts" "table"; padding: 0.75rem; }
   #charts { grid-template-columns: 1fr; }
   header { padding: 1rem 0.75rem 0.25rem; }
+}
+
+@media (max-width: 480px) {
+  .date-row { flex-direction: column; align-items: stretch; }
+  .date-row input { flex: none; width: 100%; }
+  .date-row span { text-align: center; }
 }
